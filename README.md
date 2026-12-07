@@ -1,14 +1,14 @@
 Universal Recovery Manager
 
 <p align="center">
-  **A universal recovery partition management module for KernelSU**
+  <strong>A dedicated recovery partition manager for KernelSU</strong>
   <br>
-  <sub>Liquid Glass WebUI · Backup · Flash · Verification · Recovery</sub>
+  <sub>Liquid Glass WebUI · Backup · Flash · SHA-256 Verification</sub>
 </p><p align="center">
-  <img src="https://img.shields.io/badge/Version-1.1-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Platform-Android-green?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Root-KernelSU-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Version-1.1-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square" />
+  <img src="https://img.shields.io/badge/Root-KernelSU-orange?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" />
 </p>---
 
 Overview
@@ -19,24 +19,23 @@ It provides a modern Liquid Glass WebUI for recovery detection, image backups, p
 
 Features
 
-Feature| Description
-Dashboard| Device information and recovery partition status
-Detection| Recovery partition discovery and compatibility checks
-Backup| Byte-for-byte recovery image backup
-Flash| Image selection with multiple confirmation stages
-Verification| SHA-256 comparison after flashing
-Logs| Diagnostic logs and report exports
-Reboot| Direct reboot into recovery
+- Dashboard — Device information and recovery partition status.
+- Recovery Detection — Partition discovery and compatibility checks.
+- Backup — Byte-for-byte recovery image backups.
+- Flash — Image selection with multiple confirmation stages.
+- SHA-256 Verification — Read-back verification after flashing.
+- Logs — Diagnostic logs and report exports.
+- Reboot — Direct reboot into recovery.
 
 Compatibility
 
-Universal Recovery Manager 1.1 requires a dedicated recovery partition at:
+Requires a dedicated recovery partition at:
 
-/dev/block/platform/bootdevice/by-name/recovery
+"/dev/block/platform/bootdevice/by-name/recovery"
 
 The path must exist and point to a readable block device.
 
-Unsupported partition layouts:
+The following layouts are not supported:
 
 - A/B recovery ("recovery_a" / "recovery_b")
 - Recovery integrated into "boot"
@@ -48,66 +47,39 @@ If compatibility checks fail, installation is stopped and a discovery report is 
 Installation
 
 1. Open KernelSU.
-2. Navigate to Modules → Install from storage.
+2. Go to Modules → Install from storage.
 3. Select "UniversalRecoveryManager-v1.1.zip".
 4. Reboot your device.
 5. Open the module WebUI.
 
-Flashing Workflow
+Flashing
 
-<ol>
-  <li>Select a storage source: Internal Storage, SD Card, or USB Storage.</li>
-  <li>Locate an image ending in <code>.img</code>.</li>
-  <li>Select the image and review the checks.</li>
-  <li>Press <strong>Confirm Flash</strong>.</li>
-  <li>Complete the final confirmation by checking the box and typing <code>FLASH</code>.</li>
-  <li>The written partition is read back and verified using SHA-256.</li>
-</ol>Storage & Data
+1. Select Internal Storage, SD Card, or USB Storage.
+2. Find an image ending in ".img".
+3. Select the image and review the checks.
+4. Press Confirm Flash.
+5. Check the confirmation box and type "FLASH".
+6. The written partition is read back and verified using SHA-256.
+
+Storage
 
 - Backups, reports, and exported logs are saved in the internal Download folder.
 - Existing backups require separate confirmation before replacement.
 - Source image files are never modified.
 - Discovery scans do not inspect personal files, SD cards, or USB storage.
-- Flash image selection can search mounted SD cards and USB storage when selected.
+- Flash image selection can search mounted SD cards and USB storage.
 
-Manual Recovery Scan
-
-Run the following command with root access:
+Manual Scan
 
 su -c "sh /data/adb/modules/universal_recovery_manager/scripts/recovery_scan.sh --report"
 
-Project Structure
-
-Universal-Recovery-Manager/
-├── module.prop
-├── customize.sh
-├── uninstall.sh
-├── update.json
-├── LICENSE
-├── scripts/
-│   ├── common.sh
-│   ├── storage_list.sh
-│   ├── device_info.sh
-│   ├── recovery_detect.sh
-│   ├── recovery_scan.sh
-│   ├── recovery_backup.sh
-│   ├── recovery_flash.sh
-│   ├── reboot_recovery.sh
-│   └── logs.sh
-└── webroot/
-    ├── index.html
-    ├── style.css
-    └── app.js
-
 Updates
 
-The module uses "update.json" from the repository's "main" branch.
+The module uses "update.json" hosted on the repository's "main" branch.
 
 Update availability depends on the module manager supporting the "updateJson" field in "module.prop".
 
-The download URL requires a GitHub Release tagged "v1.1" with the asset named:
-
-"UniversalRecoveryManager-v1.1.zip"
+The download URL requires a GitHub Release tagged "v1.1" with the asset named "UniversalRecoveryManager-v1.1.zip".
 
 Uninstallation
 
@@ -117,9 +89,11 @@ Backups, discovery reports, and exported logs in the Download folder are preserv
 
 ---
 
-Project Information
-
-Creator & Project Owner: Arash
-GitHub: "@arash25363" (https://github.com/arash25363)
-Repository: "Universal Recovery Manager" (https://github.com/arash25363/Universal-Recovery-Manager)
-License: MIT
+<p align="center">
+  **Created and maintained by Arash**
+  <br>
+  <a href="https://github.com/arash25363">GitHub Profile</a> ·
+  <a href="https://github.com/arash25363/Universal-Recovery-Manager">Repository</a>
+</p><p align="center">
+  Licensed under the MIT License.
+</p>
