@@ -5,7 +5,7 @@ Universal Recovery Manager
   <br>
   <sub>Liquid Glass WebUI · Backup · Flash · SHA-256 Verification</sub>
 </p><p align="center">
-  <img src="https://img.shields.io/badge/Version-1.1-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Version-1.1.1-blue?style=flat-square" />
   <img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square" />
   <img src="https://img.shields.io/badge/Root-KernelSU-orange?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" />
@@ -26,6 +26,7 @@ Features
 - SHA-256 Verification — Read-back verification after flashing.
 - Logs — Diagnostic logs and report exports.
 - Reboot — Direct reboot into recovery.
+- Optimized WebUI — Reduced visual blur and improved list rendering.
 
 Compatibility
 
@@ -48,7 +49,7 @@ Installation
 
 1. Open KernelSU.
 2. Go to Modules → Install from storage.
-3. Select "UniversalRecoveryManager-v1.1.zip".
+3. Select "UniversalRecoveryManager-v1.1.1.zip".
 4. Reboot your device.
 5. Open the module WebUI.
 
@@ -79,7 +80,7 @@ The module uses "update.json" hosted on the repository's "main" branch.
 
 Update availability depends on the module manager supporting the "updateJson" field in "module.prop".
 
-The download URL requires a GitHub Release tagged "v1.1" with the asset named "UniversalRecoveryManager-v1.1.zip".
+The download URL requires a GitHub Release tagged "v1.1.1" with the asset named "UniversalRecoveryManager-v1.1.1.zip".
 
 Uninstallation
 
@@ -90,7 +91,7 @@ Backups, discovery reports, and exported logs in the Download folder are preserv
 ---
 
 <p align="center">
-  **Created and maintained by Arash**
+  <strong>Created and maintained by Arash</strong>
   <br>
   <a href="https://github.com/arash25363">GitHub Profile</a> ·
   <a href="https://github.com/arash25363/Universal-Recovery-Manager">Repository</a>
