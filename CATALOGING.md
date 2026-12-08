@@ -17,7 +17,7 @@
 
 ## Purpose
 
-Universal Recovery Manager is an Android root module for devices with a dedicated recovery partition.
+Universal Recovery Manager is an Android root module designed for devices with a dedicated recovery partition.
 
 Its main functions include:
 
@@ -39,9 +39,11 @@ Its main functions include:
 
 The WebUI host must expose the `window.ksu.exec` command bridge.
 
+On Magisk, WebUI access depends on using a compatible host application, such as the KSU WebUI app.
+
 ## Release Archive Structure
 
-The following structure describes the v1.3 release archive.
+The following structure describes the Universal Recovery Manager v1.3 release archive.
 
 ```text
 UniversalRecoveryManager-v1.3.zip
@@ -66,7 +68,7 @@ UniversalRecoveryManager-v1.3.zip
     ├── recovery_scan.sh
     ├── recovery_backup.sh
     ├── recovery_flash.sh
-    ├── recovery_reboot.sh
+    ├── reboot_recovery.sh
     ├── storage_list.sh
     ├── device_info.sh
     └── logs.sh
@@ -101,49 +103,54 @@ UniversalRecoveryManager-v1.3.zip
 | `scripts/recovery_scan.sh` | Recovery discovery and reporting |
 | `scripts/recovery_backup.sh` | Recovery partition backup |
 | `scripts/recovery_flash.sh` | Recovery image flashing |
-| `scripts/recovery_reboot.sh` | Reboot into recovery |
+| `scripts/reboot_recovery.sh` | Reboot into recovery |
 | `scripts/storage_list.sh` | Storage source listing |
 | `scripts/device_info.sh` | Device information |
 | `scripts/logs.sh` | Operation log handling |
 
 ## Recovery Partition Requirements
 
-The current build expects this partition path:
+The current build expects a dedicated recovery block device at:
 
 ```text
 /dev/block/platform/bootdevice/by-name/recovery
 ```
 
-Unsupported layouts:
+The following layouts are not supported by this build:
 
-- Separate A/B recovery partitions.
-- Recovery integrated into `boot`.
-- Recovery integrated into `vendor_boot`.
-- Devices without the expected dedicated recovery partition.
+- Devices using separate A/B recovery partitions.
+- Devices with recovery integrated into `boot`.
+- Devices with recovery integrated into `vendor_boot`.
+- Devices without a dedicated recovery partition at the expected path.
 
 ## Main Workflows
 
 ### Recovery Detection
+
 - Locate the expected recovery block device.
 - Check partition availability.
 - Generate discovery information.
 
 ### Backup
+
 - Read the recovery partition.
 - Save a recovery image to internal storage.
 
 ### Image Validation
+
 - Select an image from available storage.
 - Perform image checks.
 - Calculate its SHA-256 hash.
 
 ### Flashing
+
 - Require explicit user confirmation.
 - Write the selected image to the recovery partition.
 - Read back the written data.
 - Verify the result using SHA-256.
 
 ### Logging
+
 - Maintain module operation logs.
 - Export logs and discovery reports.
 
@@ -158,7 +165,7 @@ Unsupported layouts:
 
 ## Update Configuration
 
-The update metadata is stored in the repository root:
+Update metadata is stored in the repository root:
 
 `update.json`
 
