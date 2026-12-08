@@ -1,6 +1,7 @@
+
 {
-"version": "1.3",
-"versionCode": 130,
-"zipUrl": "https://github.com/arash25363/Universal-Recovery-Manager/releases/download/v1.3/UniversalRecoveryManager-v1.3.zip",
-"changelog": "https://raw.githubusercontent.com/arash25363/Universal-Recovery-Manager/main/CHANGELOG.md"
+  "version": "1.3.1",
+  "versionCode": 131,
+  "zipUrl": "https://github.com/arash25363/Universal-Recovery-Manager/releases/download/v1.3.1/UniversalRecoveryManager-v1.3.1.zip",
+  "changelog": "https://raw.githubusercontent.com/arash25363/Universal-Recovery-Manager/main/CHANGELOG.md"
 }
