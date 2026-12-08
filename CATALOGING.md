@@ -7,27 +7,19 @@
 |---|---|
 | Project Name | Universal Recovery Manager |
 | Module ID | `universal_recovery_manager` |
-| Version | `1.3` |
-| Version Code | `130` |
+| Version | `1.3.1` |
+| Version Code | `131` |
 | Creator | Arash |
 | Platform | Android |
 | License | MIT |
-| Repository | [GitHub](https://github.com/arash25363/Universal-Recovery-Manager) |
-| Latest Release | [v1.3](https://github.com/arash25363/Universal-Recovery-Manager/releases/tag/v1.3) |
+| Repository | https://github.com/arash25363/Universal-Recovery-Manager |
+| Release Tag | `v1.3.1` |
 
-## Purpose
+## Project Overview
 
 Universal Recovery Manager is an Android root module designed for devices with a dedicated recovery partition.
 
-Its main functions include:
-
-- Recovery partition detection.
-- Recovery image backup.
-- Image browsing and validation.
-- Recovery image flashing.
-- SHA-256 verification.
-- Operation logging and report export.
-- Rebooting into recovery.
+The project provides a WebUI and shell-based tools for recovery partition detection, backup, image validation, flashing, verification, and diagnostic reporting.
 
 ## Root Manager Compatibility
 
@@ -35,18 +27,22 @@ Its main functions include:
 |---|---|---|
 | KernelSU | Supported | Native module WebUI |
 | APatch | Supported | Native module WebUI |
-| Magisk | Supported | Through the KSU WebUI app |
+| Magisk | Supported | Through a compatible KSU WebUI host |
 
-The WebUI host must expose the `window.ksu.exec` command bridge.
+### WebUI Host Requirement
 
-On Magisk, WebUI access depends on using a compatible host application, such as the KSU WebUI app.
+The selected WebUI host must provide the following command bridge:
+
+`window.ksu.exec`
+
+On Magisk, WebUI access depends on a compatible host application.
 
 ## Release Archive Structure
 
-The following structure describes the Universal Recovery Manager v1.3 release archive.
+The following is the expected archive layout for the v1.3.1 release:
 
 ```text
-UniversalRecoveryManager-v1.3.zip
+UniversalRecoveryManager-v1.3.1.zip
 │
 ├── module.prop
 ├── customize.sh
@@ -78,25 +74,25 @@ UniversalRecoveryManager-v1.3.zip
 
 ### Module Files
 
-| File | Purpose |
+| File | Responsibility |
 |---|---|
 | `module.prop` | Module identity, version, author, and update configuration |
 | `customize.sh` | Installation logic and root manager detection |
-| `uninstall.sh` | Module removal script |
+| `uninstall.sh` | Module removal operations |
 | `action.sh` | Module action entry point |
 | `update.json` | Update metadata |
 
 ### WebUI Files
 
-| File | Purpose |
+| File | Responsibility |
 |---|---|
 | `webroot/index.html` | WebUI document structure |
 | `webroot/app.js` | WebUI application logic |
-| `webroot/style.css` | WebUI styling |
+| `webroot/style.css` | WebUI styling and layout |
 
-### Script Files
+### Shell Scripts
 
-| File | Purpose |
+| File | Responsibility |
 |---|---|
 | `scripts/common.sh` | Shared shell functions |
 | `scripts/recovery_detect.sh` | Recovery partition detection |
@@ -105,7 +101,7 @@ UniversalRecoveryManager-v1.3.zip
 | `scripts/recovery_flash.sh` | Recovery image flashing |
 | `scripts/reboot_recovery.sh` | Reboot into recovery |
 | `scripts/storage_list.sh` | Storage source listing |
-| `scripts/device_info.sh` | Device information |
+| `scripts/device_info.sh` | Device information collection |
 | `scripts/logs.sh` | Operation log handling |
 
 ## Recovery Partition Requirements
@@ -116,12 +112,12 @@ The current build expects a dedicated recovery block device at:
 /dev/block/platform/bootdevice/by-name/recovery
 ```
 
-The following layouts are not supported by this build:
+The following layouts are not supported:
 
-- Devices using separate A/B recovery partitions.
-- Devices with recovery integrated into `boot`.
-- Devices with recovery integrated into `vendor_boot`.
-- Devices without a dedicated recovery partition at the expected path.
+- Separate A/B recovery partitions such as `recovery_a` and `recovery_b`.
+- Recovery integrated into `boot`.
+- Recovery integrated into `vendor_boot`.
+- Devices without the expected dedicated recovery partition.
 
 ## Main Workflows
 
@@ -135,10 +131,12 @@ The following layouts are not supported by this build:
 
 - Read the recovery partition.
 - Save a recovery image to internal storage.
+- Report the operation result.
 
 ### Image Validation
 
-- Select an image from available storage.
+- Browse available storage sources.
+- Select a recovery image.
 - Perform image checks.
 - Calculate its SHA-256 hash.
 
@@ -149,10 +147,11 @@ The following layouts are not supported by this build:
 - Read back the written data.
 - Verify the result using SHA-256.
 
-### Logging
+### Logging and Reporting
 
 - Maintain module operation logs.
 - Export logs and discovery reports.
+- Report operation errors.
 
 ## Storage Catalog
 
@@ -161,32 +160,54 @@ The following layouts are not supported by this build:
 | Recovery backups | Internal storage `Download/` |
 | Exported logs | Internal storage `Download/` |
 | Discovery reports | Internal storage `Download/` |
-| Operation log | `/data/adb/universal_recovery_manager/` |
+| Module operation data | `/data/adb/universal_recovery_manager/` |
 
 ## Update Configuration
 
-Update metadata is stored in the repository root:
+The update metadata file is stored in the repository root:
 
 `update.json`
 
-Current configuration:
+Expected configuration:
 
 | Field | Value |
 |---|---|
-| Version | `1.3` |
-| Version Code | `130` |
-| Release Tag | `v1.3` |
-| Package | `UniversalRecoveryManager-v1.3.zip` |
+| Version | `1.3.1` |
+| Version Code | `131` |
+| Release Tag | `v1.3.1` |
+| Package | `UniversalRecoveryManager-v1.3.1.zip` |
+
+The update metadata must point to the exact published release asset.
 
 ## Release Asset
 
-[Download UniversalRecoveryManager-v1.3.zip](https://github.com/arash25363/Universal-Recovery-Manager/releases/download/v1.3/UniversalRecoveryManager-v1.3.zip)
+Expected release asset:
 
-## Maintenance Notes
+`UniversalRecoveryManager-v1.3.1.zip`
 
-- Keep `module.prop` version and version code synchronized with `update.json`.
-- Update the release asset URL when publishing a new version.
-- Keep compatibility documentation aligned with actual WebUI host requirements.
-- Update this catalog whenever the archive structure changes.
-- Do not claim that a feature has been tested unless it has actually been tested.
-  
+Release page:
+
+https://github.com/arash25363/Universal-Recovery-Manager/releases/tag/v1.3.1
+
+## Maintenance Rules
+
+- Keep `module.prop` version synchronized with `update.json`.
+- Keep `module.prop` version code synchronized with `update.json`.
+- Update release URLs whenever a new version is published.
+- Keep the archive structure documented accurately.
+- Update this catalog whenever files are added, removed, or renamed.
+- Keep root documentation and ZIP documentation synchronized.
+- Do not document unsupported features as available.
+- Do not claim that a test passed unless it was actually executed.
+- Do not claim device compatibility without testing on the target device.
+
+## Versioning
+
+The project uses the following version fields:
+
+- `version`: Human-readable release version.
+- `versionCode`: Numeric update sequence.
+- Git tag: Release identifier.
+- ZIP filename: Published module archive name.
+
+Every release must use consistent values across all these locations.
