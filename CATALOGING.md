@@ -1,37 +1,49 @@
-Universal Recovery Manager — Project Catalog
 
-Project Metadata
+# Universal Recovery Manager — Project Catalog
 
-Field| Value
-Project Name| Universal Recovery Manager
-Module ID| "universal_recovery_manager"
-Current Version| "1.3"
-Version Code| "130"
-Creator| Arash
-Platform| Android
-License| MIT
-Repository| https://github.com/arash25363/Universal-Recovery-Manager
-Latest Release| https://github.com/arash25363/Universal-Recovery-Manager/releases/tag/v1.3
+## Project Metadata
 
-Purpose
+| Field | Value |
+|---|---|
+| Project Name | Universal Recovery Manager |
+| Module ID | `universal_recovery_manager` |
+| Version | `1.3` |
+| Version Code | `130` |
+| Creator | Arash |
+| Platform | Android |
+| License | MIT |
+| Repository | [GitHub](https://github.com/arash25363/Universal-Recovery-Manager) |
+| Latest Release | [v1.3](https://github.com/arash25363/Universal-Recovery-Manager/releases/tag/v1.3) |
 
-Universal Recovery Manager is an Android root module designed to manage devices with a dedicated recovery partition.
+## Purpose
 
-Its main functions include recovery partition detection, image backup, image validation, flashing, SHA-256 verification, logging, and rebooting into recovery.
+Universal Recovery Manager is an Android root module for devices with a dedicated recovery partition.
 
-Root Manager Compatibility
+Its main functions include:
 
-Root Manager| Module Installation| WebUI
-KernelSU| Supported| Native module WebUI
-APatch| Supported| Native module WebUI
-Magisk| Supported| KSU WebUI app
+- Recovery partition detection.
+- Recovery image backup.
+- Image browsing and validation.
+- Recovery image flashing.
+- SHA-256 verification.
+- Operation logging and report export.
+- Rebooting into recovery.
 
-The WebUI requires a host that exposes the "window.ksu.exec" command bridge.
+## Root Manager Compatibility
 
-Module Archive Structure
+| Root Manager | Installation | WebUI |
+|---|---|---|
+| KernelSU | Supported | Native module WebUI |
+| APatch | Supported | Native module WebUI |
+| Magisk | Supported | Through the KSU WebUI app |
 
-The following catalog describes the contents of the v1.3 release ZIP.
+The WebUI host must expose the `window.ksu.exec` command bridge.
 
+## Release Archive Structure
+
+The following structure describes the v1.3 release archive.
+
+```text
 UniversalRecoveryManager-v1.3.zip
 │
 ├── module.prop
@@ -58,113 +70,116 @@ UniversalRecoveryManager-v1.3.zip
     ├── storage_list.sh
     ├── device_info.sh
     └── logs.sh
+```
 
-Component Catalog
+## Component Catalog
 
-Module Metadata and Lifecycle
+### Module Files
 
-File| Purpose
-"module.prop"| Module identity, version, author, and update configuration
-"customize.sh"| Installation logic and root manager detection
-"uninstall.sh"| Module removal script
-"action.sh"| Module action entry point
-"update.json"| Update metadata for supported update clients
+| File | Purpose |
+|---|---|
+| `module.prop` | Module identity, version, author, and update configuration |
+| `customize.sh` | Installation logic and root manager detection |
+| `uninstall.sh` | Module removal script |
+| `action.sh` | Module action entry point |
+| `update.json` | Update metadata |
 
-WebUI
+### WebUI Files
 
-File| Purpose
-"webroot/index.html"| WebUI document structure
-"webroot/app.js"| WebUI application logic
-"webroot/style.css"| WebUI styling
+| File | Purpose |
+|---|---|
+| `webroot/index.html` | WebUI document structure |
+| `webroot/app.js` | WebUI application logic |
+| `webroot/style.css` | WebUI styling |
 
-Scripts
+### Script Files
 
-File| Purpose
-"scripts/common.sh"| Shared shell functions
-"scripts/recovery_detect.sh"| Recovery partition detection
-"scripts/recovery_scan.sh"| Recovery discovery and reporting
-"scripts/recovery_backup.sh"| Recovery partition backup
-"scripts/recovery_flash.sh"| Recovery image flashing
-"scripts/recovery_reboot.sh"| Reboot into recovery
-"scripts/storage_list.sh"| Storage source listing
-"scripts/device_info.sh"| Device information
-"scripts/logs.sh"| Operation log handling
+| File | Purpose |
+|---|---|
+| `scripts/common.sh` | Shared shell functions |
+| `scripts/recovery_detect.sh` | Recovery partition detection |
+| `scripts/recovery_scan.sh` | Recovery discovery and reporting |
+| `scripts/recovery_backup.sh` | Recovery partition backup |
+| `scripts/recovery_flash.sh` | Recovery image flashing |
+| `scripts/recovery_reboot.sh` | Reboot into recovery |
+| `scripts/storage_list.sh` | Storage source listing |
+| `scripts/device_info.sh` | Device information |
+| `scripts/logs.sh` | Operation log handling |
 
-Recovery Partition Requirements
+## Recovery Partition Requirements
 
-The current build expects this dedicated recovery partition path:
+The current build expects this partition path:
 
+```text
 /dev/block/platform/bootdevice/by-name/recovery
+```
 
-Unsupported layouts include:
+Unsupported layouts:
 
 - Separate A/B recovery partitions.
-- Recovery integrated into "boot".
-- Recovery integrated into "vendor_boot".
+- Recovery integrated into `boot`.
+- Recovery integrated into `vendor_boot`.
 - Devices without the expected dedicated recovery partition.
 
-Main Workflows
+## Main Workflows
 
-Detection
-
+### Recovery Detection
 - Locate the expected recovery block device.
-- Check whether the partition is available.
+- Check partition availability.
 - Generate discovery information.
 
-Backup
-
+### Backup
 - Read the recovery partition.
 - Save a recovery image to internal storage.
 
-Image Validation
-
+### Image Validation
 - Select an image from available storage.
 - Perform image checks.
-- Calculate SHA-256.
+- Calculate its SHA-256 hash.
 
-Flashing
-
+### Flashing
 - Require explicit user confirmation.
 - Write the selected image to the recovery partition.
 - Read back the written data.
 - Verify the result using SHA-256.
 
-Logging
-
+### Logging
 - Maintain module operation logs.
 - Export logs and discovery reports.
 
-Storage Catalog
+## Storage Catalog
 
-Data| Location
-Backups| Internal storage "Download/"
-Exported logs| Internal storage "Download/"
-Discovery reports| Internal storage "Download/"
-Operation log| "/data/adb/universal_recovery_manager/"
+| Data | Location |
+|---|---|
+| Recovery backups | Internal storage `Download/` |
+| Exported logs | Internal storage `Download/` |
+| Discovery reports | Internal storage `Download/` |
+| Operation log | `/data/adb/universal_recovery_manager/` |
 
-Update Configuration
+## Update Configuration
 
-The update metadata is maintained in the repository root:
+The update metadata is stored in the repository root:
 
-"update.json"
+`update.json`
 
-Current release configuration:
+Current configuration:
 
-- Version: "1.3"
-- Version code: "130"
-- Release tag: "v1.3"
-- Package: "UniversalRecoveryManager-v1.3.zip"
+| Field | Value |
+|---|---|
+| Version | `1.3` |
+| Version Code | `130` |
+| Release Tag | `v1.3` |
+| Package | `UniversalRecoveryManager-v1.3.zip` |
 
-Release Asset
+## Release Asset
 
-The v1.3 release package is published at:
+[Download UniversalRecoveryManager-v1.3.zip](https://github.com/arash25363/Universal-Recovery-Manager/releases/download/v1.3/UniversalRecoveryManager-v1.3.zip)
 
-https://github.com/arash25363/Universal-Recovery-Manager/releases/download/v1.3/UniversalRecoveryManager-v1.3.zip
+## Maintenance Notes
 
-Maintenance Notes
-
-- Keep "module.prop" version and version code synchronized with "update.json".
-- Update the release asset URL whenever a new version is published.
-- Keep the README compatibility information aligned with actual WebUI host requirements.
-- Add new scripts and WebUI files to this catalog when the archive structure changes.
-- Do not document a feature as tested unless it has actually been tested.
+- Keep `module.prop` version and version code synchronized with `update.json`.
+- Update the release asset URL when publishing a new version.
+- Keep compatibility documentation aligned with actual WebUI host requirements.
+- Update this catalog whenever the archive structure changes.
+- Do not claim that a feature has been tested unless it has actually been tested.
+- 
