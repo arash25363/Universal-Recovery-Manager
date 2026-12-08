@@ -1,100 +1,93 @@
 Universal Recovery Manager
 
 <p align="center">
-  <strong>A dedicated recovery partition manager for KernelSU</strong>
-  <br>
-  <sub>Liquid Glass WebUI · Backup · Flash · SHA-256 Verification</sub>
+  <strong>Recovery Partition Management for Android</strong><br>
+  Backup · Flash · SHA-256 Verification · WebUI
 </p><p align="center">
-  <img src="https://img.shields.io/badge/Version-1.1.1-blue?style=flat-square" />
-  <img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square" />
-  <img src="https://img.shields.io/badge/Root-KernelSU-orange?style=flat-square" />
-  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" />
-</p>---
+  <img src="https://img.shields.io/badge/Version-1.3-blue?style=flat-square">
+  <img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square">
+  <img src="https://img.shields.io/badge/Root-KernelSU%20%7C%20APatch%20%7C%20Magisk-orange?style=flat-square">
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square">
+</p>Overview
 
-Overview
+Universal Recovery Manager is an Android root module for managing devices with a dedicated recovery partition.
 
-Universal Recovery Manager is a standalone KernelSU module designed to manage devices with a dedicated recovery partition.
-
-It provides a modern Liquid Glass WebUI for recovery detection, image backups, partition flashing, integrity verification, and diagnostic logging.
+It provides a Liquid Glass WebUI for recovery detection, partition backups, image validation, flashing, and SHA-256 verification.
 
 Features
 
-- Dashboard — Device information and recovery partition status.
-- Recovery Detection — Partition discovery and compatibility checks.
-- Backup — Byte-for-byte recovery image backups.
-- Flash — Image selection with multiple confirmation stages.
-- SHA-256 Verification — Read-back verification after flashing.
-- Logs — Diagnostic logs and report exports.
-- Reboot — Direct reboot into recovery.
-- Optimized WebUI — Reduced visual blur and improved list rendering.
+- Recovery Detection — Detects and checks the dedicated recovery partition.
+- Partition Backup — Creates byte-for-byte recovery image backups.
+- Image Browser — Browses internal, SD card, and USB storage.
+- Image Validation — Checks selected images and calculates SHA-256.
+- Partition Flashing — Uses explicit confirmation before writing.
+- Read-back Verification — Verifies the written partition using SHA-256.
+- Logs & Reports — Provides operation logs and recovery discovery reports.
+- Recovery Reboot — Reboots directly into recovery.
 
 Compatibility
 
-Requires a dedicated recovery partition at:
+Root Manager| Installation| WebUI
+KernelSU| Supported| Native WebUI
+APatch| Supported| Native WebUI
+Magisk| Supported| KSU WebUI app
 
-"/dev/block/platform/bootdevice/by-name/recovery"
+For Magisk, open the module through the KSU WebUI app. The WebUI host must expose the "window.ksu.exec" command bridge.
 
-The path must exist and point to a readable block device.
+Requirements
 
-The following layouts are not supported:
+A dedicated, readable recovery block device at:
+
+/dev/block/platform/bootdevice/by-name/recovery
+
+The following partition layouts are not supported:
 
 - A/B recovery ("recovery_a" / "recovery_b")
 - Recovery integrated into "boot"
 - Recovery integrated into "vendor_boot"
 - Devices without a dedicated recovery partition
 
-If compatibility checks fail, installation is stopped and a discovery report is saved to the internal Download folder.
-
 Installation
 
-1. Open KernelSU.
-2. Go to Modules → Install from storage.
-3. Select "UniversalRecoveryManager-v1.1.1.zip".
+1. Download the latest release ZIP.
+2. Open your root manager.
+3. Install the ZIP as a module.
 4. Reboot your device.
-5. Open the module WebUI.
+5. Open Universal Recovery Manager WebUI.
 
-Flashing
+For Magisk, launch the module using the KSU WebUI app.
 
-1. Select Internal Storage, SD Card, or USB Storage.
-2. Find an image ending in ".img".
-3. Select the image and review the checks.
-4. Press Confirm Flash.
-5. Check the confirmation box and type "FLASH".
-6. The written partition is read back and verified using SHA-256.
+Backup & Flash
+
+Backup
+
+1. Open the Backup section.
+2. Select the available recovery partition.
+3. Start the backup.
+4. Find the generated image in the internal Download folder.
+
+Flash
+
+1. Select the storage source.
+2. Browse for a recovery image.
+3. Select the image and review validation results.
+4. Complete the confirmation steps.
+5. The written partition is read back and checked using SHA-256.
 
 Storage
 
-- Backups, reports, and exported logs are saved in the internal Download folder.
-- Existing backups require separate confirmation before replacement.
-- Source image files are never modified.
-- Discovery scans do not inspect personal files, SD cards, or USB storage.
-- Flash image selection can search mounted SD cards and USB storage.
+- Backups, exported logs, and discovery reports are stored in the internal Download folder.
+- The module operation log is stored in:
 
-Manual Scan
+/data/adb/universal_recovery_manager/
+
+- Source image files are not modified by the flashing workflow.
+
+Manual Recovery Scan
 
 su -c "sh /data/adb/modules/universal_recovery_manager/scripts/recovery_scan.sh --report"
 
-Updates
+Project
 
-The module uses "update.json" hosted on the repository's "main" branch.
-
-Update availability depends on the module manager supporting the "updateJson" field in "module.prop".
-
-The download URL requires a GitHub Release tagged "v1.1.1" with the asset named "UniversalRecoveryManager-v1.1.1.zip".
-
-Uninstallation
-
-Uninstalling removes the module and its internal log.
-
-Backups, discovery reports, and exported logs in the Download folder are preserved.
-
----
-
-<p align="center">
-  <strong>Created and maintained by Arash</strong>
-  <br>
-  <a href="https://github.com/arash25363">GitHub Profile</a> ·
-  <a href="https://github.com/arash25363/Universal-Recovery-Manager">Repository</a>
-</p><p align="center">
-  Licensed under the MIT License.
-</p>
+Creator: Arash
+Repository: https://github.com/arash25363/Universal-Recovery-Manager
