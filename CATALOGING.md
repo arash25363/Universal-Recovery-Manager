@@ -189,4 +189,4 @@ Current configuration:
 - Keep compatibility documentation aligned with actual WebUI host requirements.
 - Update this catalog whenever the archive structure changes.
 - Do not claim that a feature has been tested unless it has actually been tested.
-- 
+  
