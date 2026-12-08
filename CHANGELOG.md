@@ -3,6 +3,29 @@
 
 All notable changes to Universal Recovery Manager are documented here.
 
+## [1.3.1] - 2026-12-08
+
+### Fixed
+- Fixed a JavaScript variable reference issue affecting the WebUI listing functionality.
+- Improved WebUI error handling.
+- Improved storage listing and scan state management.
+- Improved image cache handling.
+- Corrected backup storage-space calculations.
+- Improved SHA-256 read error handling.
+- Improved operation log cleanup reporting.
+
+### Improved
+- Refined internal WebUI state handling.
+- Improved error reporting during storage operations.
+- Strengthened image validation and verification handling.
+- Updated module metadata and release documentation.
+
+### Compatibility
+- KernelSU WebUI support.
+- APatch WebUI support.
+- Magisk WebUI access through a compatible KSU WebUI host.
+- Requires a WebUI host exposing `window.ksu.exec`.
+
 ## [1.3] - 2026-12-08
 
 ### Added
@@ -48,3 +71,4 @@ All notable changes to Universal Recovery Manager are documented here.
 - Recovery backup and flashing.
 - SHA-256 verification.
 - Diagnostic logging and report export.
+- 
